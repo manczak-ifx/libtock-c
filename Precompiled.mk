@@ -25,7 +25,6 @@ PRECOMPILED_MAKEFILE = 1
 ################################################################################
 
 ARM_ARCHS := thumb/v6-m/nofp thumb/v7-m/nofp thumb/v7e-m/nofp
-RISCV_ARCHS := rv32i/ilp32 rv32im/ilp32 rv32imac/ilp32
 
 ################################################################################
 # Newlib Rules
@@ -51,7 +50,6 @@ endef
 
 TOCK_NEWLIB_TARGETS :=
 $(foreach arch,$(ARM_ARCHS),$(eval $(call PRECOMPILED_NEWLIB_RULES,arm,arm-none-eabi,$(arch))))
-$(foreach arch,$(RISCV_ARCHS),$(eval $(call PRECOMPILED_NEWLIB_RULES,riscv,riscv64-unknown-elf,$(arch))))
 
 # Target to download and extract newlib.
 #
@@ -122,7 +120,6 @@ endef
 TOCK_CXXLIB_TARGETS :=
 #$(info (foreach arch,$(ARM_ARCHS), $(call PRECOMPILED_CXXLIB_RULES,arm,arm-none-eabi,$(arch))))
 $(foreach arch,$(ARM_ARCHS),$(eval $(call PRECOMPILED_CXXLIB_RULES,arm,arm-none-eabi,$(arch))))
-$(foreach arch,$(RISCV_ARCHS),$(eval $(call PRECOMPILED_CXXLIB_RULES,riscv,riscv64-unknown-elf,$(arch))))
 #$(info $(TOCK_CXXLIB_TARGETS))
 
 # Target to download and extract the C++ libraries.
