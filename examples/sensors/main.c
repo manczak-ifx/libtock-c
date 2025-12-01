@@ -14,7 +14,7 @@
 
 static libtock_alarm_t alarm;
 static bool light          = false;
-static bool temperature    = false;
+static bool temperature    = true;
 static bool humidity       = false;
 static bool ninedof        = false;
 static bool ninedof_accel  = false;
